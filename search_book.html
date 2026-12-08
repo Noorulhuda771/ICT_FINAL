@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Book</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            color: #333;
+        }
+
+        h1 {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+            margin-top: 30px;
+        }
+
+        form {
+            background-color: white;
+            max-width: 500px;
+            margin: 25px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        label {
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #17365d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #24558a;
+        }
+
+        .table-container {
+            width: 95%;
+            margin: 25px auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th {
+            background-color: #17365d;
+            color: white;
+            padding: 12px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        tr:hover td {
+            background-color: #eaf2f8;
+        }
+
+        .no-results {
+            color: #a12626;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            color: #17365d;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 25px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>LIBRARY MANAGEMENT SYSTEM</h1>
+    <h2>SEARCH BOOK</h2>
+
+    <form action="/search" method="GET">
+
+        <label>Search Book:</label>
+
+        <input
+            type="text"
+            name="keyword"
+            value="{{ keyword }}"
+            placeholder="Enter Book ID, Title, Author or ISBN"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">SEARCH BOOK</button>
+
+    </form>
+
+    <h2>BOOK SEARCH RESULTS</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Book ID</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Publication Year</th>
+                <th>Shelf Number</th>
+                <th>Department</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Language</th>
+            </tr>
+
+            {% if results %}
+
+                {% for book in results %}
+
+                <tr>
+                    <td>{{ book.book_id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>{{ book.publication_year }}</td>
+                    <td>{{ book.shelf_number }}</td>
+                    <td>{{ book.department }}</td>
+                    <td>{{ book.quantity }}</td>
+                    <td>{{ book.status }}</td>
+                    <td>{{ book.language }}</td>
+                </tr>
+
+                {% endfor %}
+
+            {% elif keyword %}
+
+                <tr>
+                    <td colspan="10" class="no-results">
+                        No matching book found.
+                    </td>
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="10">
+                        No book searched yet.
+                    </td>
+                </tr>
+
+            {% endif %}
+
+        </table>
+
+    </div>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+</html>

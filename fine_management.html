@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fine Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 35px;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #17365d;
+            margin-top: 30px;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            max-width: calc(100% - 60px);
+            margin: 25px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #17365d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #24558a;
+        }
+
+        .message {
+            width: 350px;
+            max-width: calc(100% - 60px);
+            margin: 20px auto;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            color: #17365d;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>LIBRARY MANAGEMENT SYSTEM</h1>
+    <h2>FINE MANAGEMENT</h2>
+
+    {% if message %}
+        <div class="message
+        {% if 'successfully' in message %}
+            success
+        {% else %}
+            error
+        {% endif %}
+        ">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <form action="/fine" method="POST">
+
+        <label>Student ID:</label><br>
+        <input type="text" name="student_id"
+               placeholder="Enter Student ID" required>
+        <br><br>
+
+        <label>Book ID:</label><br>
+        <input type="text" name="book_id"
+               placeholder="Enter Book ID" required>
+        <br><br>
+
+        <label>Late Days:</label><br>
+        <input type="number" id="late_days"
+               name="late_days" placeholder="Enter Late Days"
+               min="0" step="1" required>
+        <br><br>
+
+        <label>Fine Per Day (Rs):</label><br>
+        <input type="number" id="fine_per_day"
+               name="fine_per_day" placeholder="Enter Fine Per Day"
+               min="0" step="0.01" required>
+        <br><br>
+
+        <label>Total Fine (Rs):</label><br>
+        <input type="number" id="total_fine"
+               name="total_fine" placeholder="Automatically Calculated"
+               min="0" step="0.01" readonly>
+        <br><br>
+
+        <label>Payment Status:</label><br>
+        <select name="payment_status" required>
+            <option value="">Select Payment Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+        </select>
+        <br><br>
+
+        <button type="submit">CALCULATE FINE</button>
+
+    </form>
+
+    <a href="/">Back to Dashboard</a>
+
+    <script>
+        const lateDays = document.getElementById("late_days");
+        const finePerDay = document.getElementById("fine_per_day");
+        const totalFine = document.getElementById("total_fine");
+
+        function calculateFine() {
+
+            let days = Number(lateDays.value);
+            let rate = Number(finePerDay.value);
+
+            if (lateDays.value !== "" && finePerDay.value !== "") {
+                totalFine.value = (days * rate).toFixed(2);
+            } else {
+                totalFine.value = "";
+            }
+        }
+
+        lateDays.addEventListener("input", calculateFine);
+        finePerDay.addEventListener("input", calculateFine);
+
+    </script>
+
+</body>
+</html>
