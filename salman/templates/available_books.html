@@ -1,0 +1,26 @@
+<!-- Page 5: Available Books -->
+{% extends "base.html" %}
+{% block title %}Available Books{% endblock %}
+{% block content %}
+<section>
+    <h1>Available Books</h1>
+    <p class="muted">Books you can borrow right now (first 100 shown). Use <a href="{{ url_for('search') }}">Search</a> to find a specific book.</p>
+
+    <div class="table-box">
+        <table>
+            <tr><th>Book ID</th><th>Title</th><th>Author</th><th>Copies</th><th></th></tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.book_id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.quantity }}</td>
+                <td><a class="button small" href="{{ url_for('request_page', book_id=book.book_id) }}">Request</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="center muted">No books are available right now.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

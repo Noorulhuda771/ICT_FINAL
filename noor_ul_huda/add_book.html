@@ -1,0 +1,45 @@
+<!-- Add New Book -->
+{% extends "base.html" %}
+{% block title %}Add Book{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Add New Book</h1>
+
+    <form action="{{ url_for('add_book') }}" method="POST">
+        <label>Book ID</label>
+        <input type="text" name="book_id" placeholder="Enter Book ID" required>
+
+        <label>Book Title</label>
+        <input type="text" name="title" placeholder="Enter Book Title" required>
+
+        <label>Author Name</label>
+        <input type="text" name="author" placeholder="Enter Author Name" required>
+
+        <label>Department</label>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="English">English</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>ISBN Number</label>
+        <input type="text" name="isbn" placeholder="Enter ISBN Number" required>
+
+        <label>Publication Year</label>
+        <input type="number" name="publication_year" min="1000" max="2100"
+               placeholder="Enter Publication Year" required>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" placeholder="Enter Book Quantity" required>
+
+        <label>Shelf Number</label>
+        <input type="text" name="shelf_number" placeholder="Enter Shelf Number" required>
+
+        <button type="submit">Add Book</button>
+    </form>
+</section>
+{% endblock %}

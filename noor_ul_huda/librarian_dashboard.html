@@ -1,0 +1,83 @@
+<!-- Librarian Dashboard -->
+{% extends "base.html" %}
+{% block title %}Librarian Dashboard{% endblock %}
+{% block content %}
+<section>
+    <h1>Welcome, Librarian!</h1>
+    <p class="muted">Manage your library activities from one place.</p>
+</section>
+
+<!-- Summary cards -->
+<div class="cards">
+    <div class="card">
+        <div class="number">{{ total_books }}</div>
+        <div>Total Books</div>
+    </div>
+    <div class="card green">
+        <div class="number">{{ available_books }}</div>
+        <div>Available Books</div>
+    </div>
+    <div class="card orange">
+        <div class="number">{{ issued_books }}</div>
+        <div>Issued Books</div>
+    </div>
+    <div class="card red">
+        <div class="number">{{ pending_returns }}</div>
+        <div>Pending Returns</div>
+    </div>
+</div>
+
+<!-- Quick links -->
+<section class="center">
+    <h2>Quick Actions</h2>
+    <a class="button" href="{{ url_for('add_book') }}">Add New Book</a>
+    <a class="button" href="{{ url_for('search') }}">Search Book</a>
+    <a class="button" href="{{ url_for('issue') }}">Issue Book</a>
+    <a class="button" href="{{ url_for('return_book') }}">Return Book</a>
+    <a class="button" href="{{ url_for('fine_management') }}">Manage Fine</a>
+</section>
+
+<!-- Requests sent by students from the Student Portal (salman module) -->
+<section>
+    <h2>Student Book Requests</h2>
+    <div class="table-box">
+        <table>
+            <tr><th>Student ID</th><th>Book ID</th><th>Title</th><th>Request Date</th><th></th></tr>
+            {% for r in student_requests %}
+            <tr>
+                <td>{{ r.student_id }}</td>
+                <td>{{ r.book_id }}</td>
+                <td>{{ r.title }}</td>
+                <td>{{ r.request_date }}</td>
+                <td><a class="button small" href="{{ url_for('issue') }}">Issue Book</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="center muted">No pending student requests.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>Recent Book Transactions</h2>
+    <div class="table-box">
+        <table>
+            <tr><th>Student ID</th><th>Book ID</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr>
+            {% for record in recent_transactions %}
+            <tr>
+                <td>{{ record.student_id }}</td>
+                <td>{{ record.book_id }}</td>
+                <td>{{ record.issue_date }}</td>
+                <td>{{ record.due_date }}</td>
+                <td>
+                    {% if record.status == 'Returned' %}<span class="badge yes">Returned</span>
+                    {% else %}<span class="badge wait">Issued</span>{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="center muted">No records available yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

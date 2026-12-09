@@ -1,0 +1,47 @@
+<!-- Issue Book -->
+{% extends "base.html" %}
+{% block title %}Issue Book{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Issue Book</h1>
+
+    <form action="{{ url_for('issue') }}" method="POST">
+        <label>Student ID</label>
+        <input type="text" name="student_id" placeholder="Enter Student ID" required>
+
+        <label>Book ID</label>
+        <input type="text" name="book_id" placeholder="Enter Book ID" required>
+
+        <label>Available Quantity</label>
+        <input type="number" name="available_quantity" placeholder="Enter Available Quantity" min="1" required>
+
+        <label>Issue Date</label>
+        <input type="date" id="issue_date" name="issue_date" required>
+
+        <label>Issue Time</label>
+        <input type="time" name="issue_time" required>
+
+        <label>Due Date</label>
+        <input type="date" id="due_date" name="due_date" required>
+
+        <button type="submit">Issue Book</button>
+    </form>
+</section>
+
+<script>
+    // Issue date cannot be in the future; due date cannot be before the issue date
+    const issueDate = document.getElementById("issue_date");
+    const dueDate = document.getElementById("due_date");
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+        .toISOString().split("T")[0];
+
+    issueDate.max = localDate;
+    issueDate.addEventListener("change", function () {
+        dueDate.min = issueDate.value;
+        if (dueDate.value && dueDate.value < issueDate.value) {
+            dueDate.value = "";
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- base.html: the header and menu shared by every librarian page.
+     Each page "extends" this file and fills in the "content" block.
+     The design (style.css) is the same file the Student Portal uses. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Librarian Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2>🧑‍💼 Librarian / Admin Portal</h2>
+        <nav>
+            <a href="{{ url_for('home') }}">Dashboard</a>
+            <a href="{{ url_for('search') }}">Search</a>
+            <a href="{{ url_for('add_book') }}">Add Book</a>
+            <a href="{{ url_for('issue') }}">Issue</a>
+            <a href="{{ url_for('return_book') }}">Return</a>
+            <a href="{{ url_for('fine_management') }}">Fines</a>
+            <a href="/">All Portals</a>  <!-- main home page when run from the main app -->
+        </nav>
+    </header>
+
+    <main>
+        <!-- Success / error message after a form is sent -->
+        {% if message %}
+        <section class="small">
+            <div class="message {% if 'successfully' in message %}success{% endif %}" style="margin: 0;">
+                {{ message }}
+            </div>
+        </section>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

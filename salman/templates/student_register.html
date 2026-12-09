@@ -1,0 +1,37 @@
+<!-- Page 1: Student Registration -->
+{% extends "base.html" %}
+{% block title %}Student Registration{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Student Registration</h1>
+
+    {% if message %}<div class="message">{{ message }}</div>{% endif %}
+
+    <form method="POST">
+        <label>Student ID</label>
+        <input type="text" name="student_id" required value="{{ request.form.student_id }}">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required value="{{ request.form.name }}">
+
+        <label>Email</label>
+        <input type="email" name="email" required value="{{ request.form.email }}">
+
+        <label>Department</label>
+        <input type="text" name="department" required value="{{ request.form.department }}">
+
+        <label>Phone</label>
+        <input type="tel" name="phone" required value="{{ request.form.phone }}">
+
+        <label>Password (at least 6 characters)</label>
+        <input type="password" name="password" required minlength="6">
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required minlength="6">
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p class="center">Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+</section>
+{% endblock %}

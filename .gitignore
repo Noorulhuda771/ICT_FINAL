@@ -1,0 +1,9 @@
+# Never commit secrets (the Groq API key is in .env)
+.env
+__pycache__/
+
+# The database holds real student records; the app rebuilds it from the CSV on first start
+library.db
+
+# Local settings for the Claude desktop app preview
+.claude/

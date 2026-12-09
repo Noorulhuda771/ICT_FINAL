@@ -1,0 +1,143 @@
+/* style.css - shared design for all student pages */
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #eef3f9, #f8fafc);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ---------- Top bar & menu ---------- */
+header {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h2 { margin: 0; font-size: 22px; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 6px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+nav a:hover { background-color: #2f5d8a; }
+
+/* ---------- Page content ---------- */
+main { padding: 30px; }
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin: 0 auto 25px;
+    max-width: 1100px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+section.small { max-width: 450px; }
+
+h1, section h2 { color: #1e3a5f; margin-top: 0; }
+
+/* ---------- Forms ---------- */
+label { display: block; margin: 12px 0 5px; font-weight: bold; }
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c9d3df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus { outline: 2px solid #2f5d8a; border-color: #2f5d8a; }
+
+.inline-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.inline-form input { flex: 3; min-width: 200px; }
+.inline-form select { flex: 1; min-width: 120px; }
+
+/* ---------- Buttons ---------- */
+button, .button {
+    display: inline-block;
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover, .button:hover { background-color: #2f5d8a; transform: translateY(-1px); }
+
+form > button { margin-top: 18px; width: 100%; }
+.inline-form button { margin-top: 0; width: auto; }
+.button.small { padding: 5px 12px; font-size: 13px; }
+
+/* ---------- Messages ---------- */
+.message { padding: 12px; border-radius: 6px; margin-bottom: 15px; background: #fdecea; color: #a12622; }
+.message.success { background: #e6f4ea; color: #1e6b34; }
+
+/* ---------- Dashboard cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #1e3a5f;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15); }
+.card .number { font-size: 34px; font-weight: bold; color: #1e3a5f; }
+.card.red { border-top-color: #c0392b; }
+.card.green { border-top-color: #27ae60; }
+.card.orange { border-top-color: #e67e22; }
+
+/* ---------- Tables ---------- */
+.table-box { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+
+th { background-color: #1e3a5f; color: white; padding: 12px; text-align: left; }
+td { padding: 10px 12px; border-bottom: 1px solid #e0e6ed; }
+tr:hover td { background-color: #f1f5fa; }
+
+/* ---------- Status badges ---------- */
+.badge { padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: bold; }
+.badge.yes { background: #e6f4ea; color: #1e6b34; }
+.badge.no { background: #fdecea; color: #a12622; }
+.badge.wait { background: #fff4e0; color: #9a5b00; }
+
+.center { text-align: center; }
+.muted { color: #777; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 650px) {
+    header { flex-direction: column; text-align: center; }
+    nav a { display: inline-block; margin: 3px; }
+    main { padding: 15px; }
+}

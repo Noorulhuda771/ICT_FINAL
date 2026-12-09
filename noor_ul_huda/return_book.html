@@ -1,0 +1,39 @@
+<!-- Return Book -->
+{% extends "base.html" %}
+{% block title %}Return Book{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Return Book</h1>
+
+    <form action="{{ url_for('return_book') }}" method="POST">
+        <label>Student ID</label>
+        <input type="text" name="student_id" placeholder="Enter Student ID" required>
+
+        <label>Book ID</label>
+        <input type="text" name="book_id" placeholder="Enter Book ID" required>
+
+        <label>Return Date</label>
+        <input type="date" name="return_date" id="return_date" required>
+
+        <label>Return Time</label>
+        <input type="time" name="return_time" required>
+
+        <label>Book Condition</label>
+        <select name="book_condition" required>
+            <option value="">Select Book Condition</option>
+            <option value="Good">Good</option>
+            <option value="Damaged">Damaged</option>
+        </select>
+
+        <button type="submit">Return Book</button>
+    </form>
+</section>
+
+<script>
+    // Return date cannot be in the future
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+        .toISOString().split("T")[0];
+    document.getElementById("return_date").max = localDate;
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!-- Fine Management -->
+{% extends "base.html" %}
+{% block title %}Fine Management{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Fine Management</h1>
+
+    <form action="{{ url_for('fine_management') }}" method="POST">
+        <label>Student ID</label>
+        <input type="text" name="student_id" placeholder="Enter Student ID" required>
+
+        <label>Book ID</label>
+        <input type="text" name="book_id" placeholder="Enter Book ID" required>
+
+        <label>Late Days</label>
+        <input type="number" id="late_days" name="late_days" placeholder="Enter Late Days"
+               min="0" step="1" required>
+
+        <label>Fine Per Day (Rs)</label>
+        <input type="number" id="fine_per_day" name="fine_per_day" placeholder="Enter Fine Per Day"
+               min="0" step="0.01" required>
+
+        <label>Total Fine (Rs)</label>
+        <input type="number" id="total_fine" name="total_fine" placeholder="Automatically Calculated"
+               min="0" step="0.01" readonly>
+
+        <label>Payment Status</label>
+        <select name="payment_status" required>
+            <option value="">Select Payment Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+        </select>
+
+        <button type="submit">Save Fine</button>
+    </form>
+</section>
+
+<script>
+    // Show the total fine while the librarian types
+    const lateDays = document.getElementById("late_days");
+    const finePerDay = document.getElementById("fine_per_day");
+    const totalFine = document.getElementById("total_fine");
+
+    function calculateFine() {
+        if (lateDays.value !== "" && finePerDay.value !== "") {
+            totalFine.value = (Number(lateDays.value) * Number(finePerDay.value)).toFixed(2);
+        } else {
+            totalFine.value = "";
+        }
+    }
+    lateDays.addEventListener("input", calculateFine);
+    finePerDay.addEventListener("input", calculateFine);
+</script>
+{% endblock %}
