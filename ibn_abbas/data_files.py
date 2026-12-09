@@ -10,8 +10,8 @@
 import os
 import sqlite3
 
-SALMAN_DIR = os.path.dirname(os.path.abspath(__file__))
-MAIN_DIR = os.path.join(SALMAN_DIR, "..")
+MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
+MAIN_DIR = os.path.join(MODULE_DIR, "..")
 DB_FILE = os.path.join(MAIN_DIR, "library.db")
 
 

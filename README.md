@@ -6,8 +6,8 @@ It has one home page and three parts:
 | Part | Folder | What it does |
 |---|---|---|
 | Librarian / Admin portal | `noor_ul_huda/` | Add and search books, issue and return books, manage fines, see student requests |
-| Student portal | `salman/` | Register, log in, search books, see available books, request a book, see issued books, due dates and fines, edit profile |
-| AI library assistant | `ibn_abbas/` | Chat button on student pages: finds books, gives book reviews, explains the page you are on |
+| Student portal | `ibn_abbas/` | Register, log in, search books, see available books, request a book, see issued books, due dates and fines, edit profile |
+| AI library assistant | `salman/` | Chat button on student pages: finds books, gives book reviews, explains the page you are on |
 
 All parts share one database, `library.db`, which is built from `noor_ul_huda/library.Data.csv`.
 
@@ -83,7 +83,7 @@ py create_db.py
 Run only one part on its own (without the home page and the assistant):
 
 ```
-cd salman
+cd ibn_abbas
 py app.py          # student portal on http://127.0.0.1:5001
 
 cd noor_ul_huda
@@ -99,7 +99,7 @@ run.sh              installs packages and starts the app
 templates/home.html the home page (choose a portal)
 
 noor_ul_huda/       Librarian portal (app.py + HTML pages + library.Data.csv)
-salman/             Student portal
+ibn_abbas/          Student portal
   app.py              routes (connects pages to the functions below)
   student_account.py  register, login, profile
   book_search.py      search books, availability
@@ -107,7 +107,7 @@ salman/             Student portal
   my_books.py         issued books, due dates, fines
   data_files.py       small helpers to read/write library.db
   templates/, static/ pages and the shared design (style.css)
-ibn_abbas/          AI library assistant
+salman/             AI library assistant
   app.py              /assistant/chat address
   chatbot.py          sends the question + matching books to Groq
   library_tools.py    finds books in library.db for a question
@@ -125,3 +125,7 @@ ibn_abbas/          AI library assistant
 | Chat says "busy / free limit reached" | The free Groq limit is used up. Wait a minute and try again |
 | New changes don't show in the browser | Press **Ctrl+F5** to reload without cache |
 | Want a fresh, empty database | Stop the app, delete `library.db`, start the app again (this deletes all students and records) |
+
+---
+
+Want the simple explanation of how everything works? Read **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md)**.

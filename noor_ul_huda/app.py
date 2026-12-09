@@ -4,7 +4,7 @@ import os, sqlite3, sys
 from datetime import datetime
 
 # HTML pages are in this same folder; the design (style.css) is shared with the Student Portal
-app = Flask(__name__, template_folder=".", static_folder="../salman/static")
+app = Flask(__name__, template_folder=".", static_folder="../ibn_abbas/static")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # SQLite database shared with the Student Portal (made by create_db.py in the main folder).

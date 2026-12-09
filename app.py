@@ -2,8 +2,8 @@
 # Runs the whole Library Management System as ONE website:
 #   /            -> home page: choose a portal
 #   /librarian/  -> Librarian / Admin portal  (noor_ul_huda folder)
-#   /student/    -> Student portal            (salman folder)
-#   /assistant/  -> AI library assistant      (ibn_abbas folder, chat button on student pages)
+#   /student/    -> Student portal            (ibn_abbas folder)
+#   /assistant/  -> AI library assistant      (salman folder, chat button on student pages)
 # Run:  python app.py   then open http://127.0.0.1:5000
 
 import os
@@ -24,7 +24,7 @@ def load_app(folder):
     """Load the Flask 'app' from <folder>/app.py.
     Both modules call their file app.py, so we load each one by its path."""
     folder_path = os.path.join(BASE_DIR, folder)
-    sys.path.insert(0, folder_path)  # lets salman/app.py import its own files
+    sys.path.insert(0, folder_path)  # lets ibn_abbas/app.py import its own files
     spec = importlib.util.spec_from_file_location(folder + "_app", os.path.join(folder_path, "app.py"))
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # Flask needs this to find the module's own folder (templates, static)
@@ -33,8 +33,8 @@ def load_app(folder):
 
 
 librarian_app = load_app("noor_ul_huda")
-student_app = load_app("salman")
-assistant_app = load_app("ibn_abbas")
+student_app = load_app("ibn_abbas")
+assistant_app = load_app("salman")
 
 # The main app only shows the home page
 app = Flask(__name__)
