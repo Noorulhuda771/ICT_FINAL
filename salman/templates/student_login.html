@@ -1,0 +1,24 @@
+<!-- Page 2: Student Login -->
+{% extends "base.html" %}
+{% block title %}Student Login{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Student Login</h1>
+
+    {% if message %}
+        <div class="message {% if 'successful' in message %}success{% endif %}">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Student ID</label>
+        <input type="text" name="student_id" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="center">New student? <a href="{{ url_for('register') }}">Register here</a></p>
+</section>
+{% endblock %}

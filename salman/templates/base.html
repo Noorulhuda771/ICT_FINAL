@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- base.html: the header and menu shared by every page.
+     Each page "extends" this file and fills in the "content" block. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h2>📚 Student Library Portal</h2>
+        <nav>
+            {% if session.student_id %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('search') }}">Search</a>
+                <a href="{{ url_for('available') }}">Available Books</a>
+                <a href="{{ url_for('request_page') }}">Request Book</a>
+                <a href="{{ url_for('my_books') }}">My Books</a>
+                <a href="{{ url_for('profile') }}">Profile</a>
+                <!-- Logout also clears the assistant chat kept in this browser tab -->
+                <a href="{{ url_for('logout') }}" onclick="sessionStorage.clear()">Logout</a>
+            {% else %}
+                <a href="/">All Portals</a>  <!-- main home page when run from the main app -->
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if session.student_id %}
+    <!-- AI Library Assistant chat button (ibn_abbas module, served by the main app) -->
+    <link rel="stylesheet" href="/assistant/static/chat_widget.css">
+    <script src="/assistant/static/chat_widget.js"></script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!-- Page 3: Student Dashboard -->
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<section>
+    <h1>Welcome, {{ student.name }}!</h1>
+    <p class="muted">Student ID: {{ student.student_id }} &nbsp;|&nbsp; {{ student.department }}</p>
+</section>
+
+<!-- Summary cards -->
+<div class="cards">
+    <div class="card green">
+        <div class="number">{{ issued_count }}</div>
+        <div>Books Issued to Me</div>
+    </div>
+    <div class="card red">
+        <div class="number">{{ overdue_count }}</div>
+        <div>Overdue Books</div>
+    </div>
+    <div class="card orange">
+        <div class="number">{{ pending_count }}</div>
+        <div>Pending Requests</div>
+    </div>
+    <div class="card">
+        <div class="number">{{ "%.2f"|format(unpaid) }}</div>
+        <div>Unpaid Fines</div>
+    </div>
+</div>
+
+<!-- Quick links -->
+<section class="center">
+    <h2>Quick Actions</h2>
+    <a class="button" href="{{ url_for('search') }}">Search Books</a>
+    <a class="button" href="{{ url_for('available') }}">Available Books</a>
+    <a class="button" href="{{ url_for('request_page') }}">Request a Book</a>
+    <a class="button" href="{{ url_for('my_books') }}">My Issued Books &amp; Fines</a>
+</section>
+{% endblock %}

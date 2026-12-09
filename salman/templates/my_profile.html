@@ -1,0 +1,31 @@
+<!-- Page 8: My Profile (view and edit) -->
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>My Profile</h1>
+
+    {% if message %}
+        <div class="message {% if 'successfully' in message %}success{% endif %}">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <label>Student ID (cannot be changed)</label>
+        <input type="text" value="{{ student.student_id }}" disabled>
+
+        <label>Full Name</label>
+        <input type="text" name="name" required value="{{ student.name }}">
+
+        <label>Email</label>
+        <input type="email" name="email" required value="{{ student.email }}">
+
+        <label>Department</label>
+        <input type="text" name="department" required value="{{ student.department }}">
+
+        <label>Phone</label>
+        <input type="tel" name="phone" required value="{{ student.phone }}">
+
+        <button type="submit">Save Changes</button>
+    </form>
+</section>
+{% endblock %}

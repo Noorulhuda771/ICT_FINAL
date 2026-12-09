@@ -1,0 +1,54 @@
+<!-- Page 7: My Issued Books, Due Dates and Fines -->
+{% extends "base.html" %}
+{% block title %}My Issued Books{% endblock %}
+{% block content %}
+<section>
+    <h1>My Issued Books</h1>
+    <p class="muted">Today: {{ today }}</p>
+
+    <div class="table-box">
+        <table>
+            <tr><th>Book ID</th><th>Issue Date</th><th>Due Date</th><th>Days Left</th><th>Status</th></tr>
+            {% for b in books %}
+            <tr>
+                <td>{{ b.book_id }}</td>
+                <td>{{ b.issue_date }}</td>
+                <td>{{ b.due_date }}</td>
+                <td>{% if b.days_left < 0 %}{{ -b.days_left }} day(s) late{% else %}{{ b.days_left }}{% endif %}</td>
+                <td>
+                    {% if b.status == 'Overdue' %}<span class="badge no">Overdue</span>
+                    {% else %}<span class="badge yes">On time</span>{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="center muted">You have no issued books.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2>My Fines</h2>
+    <p><strong>Total unpaid: {{ "%.2f"|format(unpaid) }}</strong></p>
+
+    <div class="table-box">
+        <table>
+            <tr><th>Book ID</th><th>Late Days</th><th>Fine / Day</th><th>Total Fine</th><th>Payment</th></tr>
+            {% for f in fines %}
+            <tr>
+                <td>{{ f.book_id }}</td>
+                <td>{{ f.late_days }}</td>
+                <td>{{ f.fine_per_day }}</td>
+                <td>{{ f.total_fine }}</td>
+                <td>
+                    {% if f.payment_status == 'Paid' %}<span class="badge yes">Paid</span>
+                    {% else %}<span class="badge no">Unpaid</span>{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="center muted">You have no fines. 🎉</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!-- Page 6: Request a Book (+ list of my requests) -->
+{% extends "base.html" %}
+{% block title %}Request Book{% endblock %}
+{% block content %}
+<section class="small">
+    <h1>Request a Book</h1>
+
+    {% if message %}<div class="message {% if worked %}success{% endif %}">{{ message }}</div>{% endif %}
+
+    <!-- Shows the chosen book and whether it is available -->
+    {% if book and not message %}
+        <p><strong>{{ book.title }}</strong><br><span class="muted">by {{ book.author }}</span><br>
+        {% if book.available %}<span class="badge yes">Available</span>
+        {% else %}<span class="badge no">Currently issued</span>{% endif %}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('request_page') }}">
+        <label>Book ID</label>
+        <input type="text" name="book_id" required value="{{ book_id }}">
+        <button type="submit">Send Request</button>
+    </form>
+</section>
+
+<section>
+    <h2>My Requests</h2>
+    <div class="table-box">
+        <table>
+            <tr><th>Book ID</th><th>Title</th><th>Request Date</th><th>Status</th></tr>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.book_id }}</td>
+                <td>{{ r.title }}</td>
+                <td>{{ r.request_date }}</td>
+                <td>
+                    {% if r.status == 'Issued' %}<span class="badge yes">Issued</span>
+                    {% else %}<span class="badge wait">{{ r.status }}</span>{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="center muted">You have not requested any books yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+<!-- Search Book (by ID, title, author, ISBN or language) -->
+{% extends "base.html" %}
+{% block title %}Search Book{% endblock %}
+{% block content %}
+<section>
+    <h1>Search Book</h1>
+    <form action="{{ url_for('search') }}" method="GET" class="inline-form">
+        <input type="text" name="keyword" value="{{ keyword }}"
+               placeholder="Enter Book ID, Title, Author or ISBN" required>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section>
+    <h2>Book Search Results{% if results %} ({{ results|length }}{% if results|length == 100 %}, first 100 shown{% endif %}){% endif %}</h2>
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Book ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Year</th>
+                <th>Shelf</th><th>Department</th><th>Copies</th><th>Status</th><th>Language</th>
+            </tr>
+            {% for book in results %}
+            <tr>
+                <td>{{ book.book_id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.isbn }}</td>
+                <td>{{ book.publication_year }}</td>
+                <td>{{ book.shelf_number }}</td>
+                <td>{{ book.department }}</td>
+                <td>{{ book.quantity }}</td>
+                <td><span class="badge {% if book.status == 'Added Book' %}wait{% else %}yes{% endif %}">{{ book.status }}</span></td>
+                <td>{{ book.language }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="10" class="center muted">
+                {% if keyword %}No matching book found.{% else %}No book searched yet.{% endif %}
+            </td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}
